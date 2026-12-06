@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ahmed tikvideo — منزّل الفيديوهات الذكي بدون علامة مائية</title>
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Ahmed tikvideo — موقع تنزيل الفيديوهات بدون علامة مائية واختيار الجودة بواجهة عصرية ودعم PWA والإعلانات." />
+  <meta name="description" content="Ahmed tikvideo — موقع تنزيل الفيديوهات بدون علامة مائية واختيار الجودة." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -20,8 +20,6 @@
       --primary: #38bdf8;
       --primary-2: #818cf8;
       --accent: #10b981;
-      --warn: #f59e0b;
-      --danger: #ef4444;
       --radius: 18px;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
@@ -43,7 +41,7 @@
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 20px 16px 56px;
     }
@@ -85,19 +83,11 @@
     .brand-title {
       font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
     }
 
     .brand-sub {
       font-size: 0.82rem;
       color: var(--muted);
-    }
-
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
     }
 
     .btn {
@@ -110,7 +100,7 @@
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -134,39 +124,22 @@
       border: none;
     }
 
-    .btn-outline-warn {
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.08);
-    }
-
-    .ad-slot {
+    .ad-box {
       background: rgba(15, 23, 42, 0.72);
-      border: 1px dashed rgba(148, 163, 184, 0.32);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       margin: 16px 0;
       text-align: center;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .ad-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
+    .ad-placeholder {
       color: var(--muted);
-      background: rgba(148, 163, 184, 0.12);
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .ad-demo-box {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.12));
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.92rem;
-      color: #e2e8f0;
+      font-size: 0.84rem;
     }
 
     .card {
@@ -210,7 +183,6 @@
       padding: 13px 16px;
       border-radius: 13px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .url-input:focus {
@@ -360,40 +332,6 @@
       color: var(--muted);
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #06101d;
-      border: none;
-    }
-
-    pre {
-      background: #050811;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      overflow-x: auto;
-      font-size: 0.84rem;
-      color: #e2e8f0;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .guide-list {
-      padding-right: 20px;
-      color: #cbd5e1;
-    }
-
-    .guide-list li {
-      margin-bottom: 8px;
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -412,7 +350,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -449,6 +387,8 @@
       display: none;
     }
   </style>
+
+  <!-- ضع كود السكربت العام لشبكة الإعلانات هنا (مثل Google AdSense) -->
 </head>
 <body>
   <div class="container">
@@ -457,27 +397,23 @@
         <div class="brand-logo">AT</div>
         <div>
           <div class="brand-title">Ahmed tikvideo</div>
-          <div class="brand-sub">تنزيل الفيديوهات بدون علامة مائية • اختيار الجودة • PWA</div>
+          <div class="brand-sub">تنزيل الفيديوهات بدون علامة مائية • اختيار الجودة</div>
         </div>
       </div>
 
-      <div class="top-actions">
-        <button id="installBtn" class="btn btn-success hidden" type="button">تثبيت التطبيق</button>
-        <button id="toggleAdsModeBtn" class="btn btn-outline-warn" type="button">وضع الإعلانات: تجريبي</button>
-      </div>
+      <button id="installBtn" class="btn btn-success hidden" type="button">تثبيت التطبيق</button>
     </header>
 
-    <div class="ad-slot" data-ad-slot="header">
-      <div class="ad-badge">مساحة إعلانية — أعلى الصفحة (Header)</div>
-      <div class="ad-demo-box" id="adHeaderContent">
-        إعلان تجريبي في <strong>Ahmed tikvideo</strong> — يمكنك تفعيل وضع الإعلانات الحقيقية ووضع كود AdSense من تبويب الإعدادات والدليل بالأسفل.
-      </div>
+    <!-- مكان إعلان أعلى الصفحة (Header Ad) -->
+    <div class="ad-box" id="ad-header">
+      <!-- الصق كود وحدة الإعلان العلوية هنا -->
+      <span class="ad-placeholder">إعلان</span>
     </div>
 
     <section class="card">
       <h1 class="hero-title">حمّل فيديوهاتك بدون علامة مائية وبالجودة التي تناسبك</h1>
       <p class="hero-desc">
-        ألصق رابط الفيديو في <strong>Ahmed tikvideo</strong>، اختر تفعيل وضع «بدون علامة مائية»، وحدد الجودة المطلوبة (1080p، 720p، 480p، أو صوت MP3).
+        ألصق رابط الفيديو في <strong>Ahmed tikvideo</strong>، اختر تفعيل وضع «بدون علامة مائية»، وحدد الجودة المطلوبة.
       </p>
 
       <form id="fetchForm" class="input-row">
@@ -494,11 +430,11 @@
       <div class="options-bar">
         <label class="switch-label">
           <input id="noWatermarkCheckbox" type="checkbox" checked />
-          <span>تنزيل بدون علامة مائية (No Watermark)</span>
+          <span>تنزيل بدون علامة مائية</span>
         </label>
 
         <div class="samples">
-          <span>روابط تجريبية سريعة:</span>
+          <span>روابط تجريبية:</span>
           <button type="button" class="chip" data-sample="https://www.tiktok.com/@ahmed_creator/video/7401122334455">TikTok</button>
           <button type="button" class="chip" data-sample="https://www.instagram.com/reel/C9xExample123/">Instagram Reel</button>
           <button type="button" class="chip" data-sample="https://youtu.be/dQw4w9WgXcQ">YouTube</button>
@@ -515,101 +451,42 @@
             <div id="platformLabel" style="font-weight: 800; font-size: 1rem;">منصة الفيديو</div>
           </div>
           <div class="thumb-meta">
-            <div id="videoTitle" class="thumb-title">عنوان الفيديو التجريبي</div>
-            <div id="videoDuration">المدة: 00:42 • المصدر جاهز للمعاينة</div>
+            <div id="videoTitle" class="thumb-title">عنوان الفيديو</div>
+            <div id="videoDuration">المدة: 00:38</div>
           </div>
         </div>
 
         <div>
-          <h2 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">اختر الجودة والصيغة للتحميل</h2>
+          <h2 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">اختر الجودة والصيغة</h2>
           <div id="formatsList" class="formats-list"></div>
         </div>
       </div>
     </section>
 
-    <div class="ad-slot" data-ad-slot="middle">
-      <div class="ad-badge">مساحة إعلانية — منتصف الصفحة (Middle)</div>
-      <div class="ad-demo-box" id="adMiddleContent">
-        مساحة إعلانية مرنة في <strong>Ahmed tikvideo</strong> تدعم التبديل الفوري بين الوضع التجريبي والأكواد الإعلانية الحقيقية.
-      </div>
+    <!-- مكان إعلان منتصف الصفحة (Middle Ad) -->
+    <div class="ad-box" id="ad-middle">
+      <!-- الصق كود وحدة الإعلان الوسطى هنا -->
+      <span class="ad-placeholder">إعلان</span>
     </div>
 
-    <section class="card">
-      <div class="tabs">
-        <button class="btn tab-btn active" data-tab="guideTab" type="button">دليل النشر والتثبيت والإعلانات</button>
-        <button class="btn tab-btn" data-tab="backendTab" type="button">كود الخادم (FastAPI + yt-dlp)</button>
-      </div>
-
-      <div id="guideTab">
-        <ol class="guide-list">
-          <li><strong>رفع الملف باسم <code>index.html</code>:</strong> ضع هذا الملف في الجذر الرئيسي للمستودع على GitHub ثم فعّل GitHub Pages من <strong>Settings &gt; Pages</strong> على فرع <code>main</code> ومجلد <code>/ (root)</code>.</li>
-          <li><strong>التثبيت كتطبيق PWA من Chrome:</strong> يظهر زر «تثبيت التطبيق» تلقائياً على متصفح Chrome عند فتح الموقع عبر HTTPS أو من قائمة Chrome &gt; <strong>تثبيت Ahmed tikvideo</strong>.</li>
-          <li><strong>تفعيل الإعلانات الحقيقية:</strong> اضغط على زر «وضع الإعلانات: تجريبي» في الأعلى للتبديل إلى «حقيقي»، ويتم حفظ الحالة تلقائياً في المتصفح.</li>
-          <li><strong>ربط التحميل الحقيقي من أي موقع:</strong> الواجهة الحالية تعرض تجربة كاملة للجودات؛ ولتحميل الفيديوهات فعلياً من المنصات المختلفة، اربط الواجهة بخادم خلفي يشغّل <code>yt-dlp</code> و<code>FFmpeg</code>.</li>
-        </ol>
-      </div>
-
-      <div id="backendTab" class="hidden">
-        <pre><code>from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-import yt_dlp
-
-app = FastAPI(title="Ahmed tikvideo API")
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-@app.get("/api/info")
-def get_video_info(url: str, no_watermark: bool = True):
-    ydl_opts = {
-        "quiet": True,
-        "no_warnings": True,
-    }
-    try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=False)
-            formats = []
-            for f in info.get("formats", []):
-                if f.get("url"):
-                    formats.append({
-                        "format_id": f.get("format_id"),
-                        "ext": f.get("ext"),
-                        "resolution": f.get("resolution") or f.get("format_note"),
-                        "url": f.get("url"),
-                    })
-            return {
-                "title": info.get("title"),
-                "duration": info.get("duration"),
-                "no_watermark_requested": no_watermark,
-                "formats": formats[-6:],
-            }
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))</code></pre>
-      </div>
-    </section>
-
-    <div class="ad-slot" data-ad-slot="footer">
-      <div class="ad-badge">مساحة إعلانية — أسفل الصفحة (Footer)</div>
-      <div class="ad-demo-box" id="adFooterContent">
-        © <span id="yearSpan">2026</span> <strong>Ahmed tikvideo</strong> — جميع الحقوق محفوظة.
-      </div>
+    <!-- مكان إعلان أسفل الصفحة (Footer Ad) -->
+    <div class="ad-box" id="ad-footer">
+      <!-- الصق كود وحدة الإعلان السفلية هنا -->
+      <span class="ad-placeholder">إعلان</span>
     </div>
   </div>
 
   <div id="interstitialModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
-      <div class="ad-badge">إعلان بيني قبل التحميل (Interstitial)</div>
-      <h3 id="modalTitle" style="font-size: 1.2rem; font-weight: 800; margin: 8px 0;">جاري تجهيز ملف التحميل في Ahmed tikvideo</h3>
-      <p id="modalDetails" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 16px;">
-        يرجى الانتظار لحظات أو الضغط على تخطي للمتابعة.
-      </p>
-      <div class="ad-demo-box" style="margin-bottom: 18px;">
-        مساحة إعلان بيني (Interstitial Ad) — العد التنازلي: <strong id="countdownNum">3</strong> ثوانٍ
+      <h3 id="modalTitle" style="font-size: 1.15rem; font-weight: 800; margin-bottom: 8px;">جاري تجهيز التحميل</h3>
+      <p id="modalDetails" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;"></p>
+
+      <!-- مكان إعلان نافذة التحميل (Interstitial Ad) -->
+      <div class="ad-box" id="ad-modal" style="margin-bottom: 16px;">
+        <!-- الصق كود الإعلان البيني هنا -->
+        <span class="ad-placeholder">إعلان — العد التنازلي: <strong id="countdownNum">3</strong> ثوانٍ</span>
       </div>
+
       <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
         <button id="skipAdBtn" class="btn btn-primary" type="button">تخطي ومتابعة التحميل</button>
         <button id="closeModalBtn" class="btn" type="button">إلغاء</button>
@@ -620,14 +497,11 @@ def get_video_info(url: str, no_watermark: bool = True):
   <div id="toast" class="toast"></div>
 
   <script>
-    const ADS_MODE_KEY = "ahmed_tikvideo_ads_mode";
-    let adsMode = localStorage.getItem(ADS_MODE_KEY) || "demo";
     let deferredPrompt = null;
     let pendingDownload = null;
     let countdownTimer = null;
 
     const installBtn = document.getElementById("installBtn");
-    const toggleAdsModeBtn = document.getElementById("toggleAdsModeBtn");
     const fetchForm = document.getElementById("fetchForm");
     const videoUrlInput = document.getElementById("videoUrlInput");
     const noWatermarkCheckbox = document.getElementById("noWatermarkCheckbox");
@@ -644,8 +518,6 @@ def get_video_info(url: str, no_watermark: bool = True):
     const closeModalBtn = document.getElementById("closeModalBtn");
     const toastEl = document.getElementById("toast");
 
-    document.getElementById("yearSpan").textContent = new Date().getFullYear();
-
     function showToast(message) {
       toastEl.textContent = message;
       toastEl.classList.add("show");
@@ -653,27 +525,6 @@ def get_video_info(url: str, no_watermark: bool = True):
       showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
     }
 
-    function updateAdsUI() {
-      const isLive = adsMode === "live";
-      toggleAdsModeBtn.textContent = isLive ? "وضع الإعلانات: حقيقي" : "وضع الإعلانات: تجريبي";
-      document.getElementById("adHeaderContent").innerHTML = isLive
-        ? "تم تفعيل <strong>الوضع الحقيقي للإعلانات</strong> في Ahmed tikvideo — ضع كود شبكة الإعلانات (مثل Google AdSense) هنا."
-        : 'إعلان تجريبي في <strong>Ahmed tikvideo</strong> — يمكنك تفعيل وضع الإعلانات الحقيقية من الزر بالأعلى.';
-      document.getElementById("adMiddleContent").innerHTML = isLive
-        ? "مساحة إعلانية حقيقية مفعّلة في منتصف الصفحة داخل <strong>Ahmed tikvideo</strong>."
-        : "مساحة إعلانية مرنة في <strong>Ahmed tikvideo</strong> تدعم التبديل الفوري بين الوضع التجريبي والأكواد الإعلانية الحقيقية.";
-    }
-
-    updateAdsUI();
-
-    toggleAdsModeBtn.addEventListener("click", () => {
-      adsMode = adsMode === "demo" ? "live" : "demo";
-      localStorage.setItem(ADS_MODE_KEY, adsMode);
-      updateAdsUI();
-      showToast(adsMode === "live" ? "تم التبديل إلى وضع الإعلانات الحقيقي" : "تم التبديل إلى وضع الإعلانات التجريبي");
-    });
-
-    // PWA Manifest & Service Worker setup dynamically
     const manifestData = {
       name: "Ahmed tikvideo",
       short_name: "Ahmed tikvideo",
@@ -740,7 +591,7 @@ def get_video_info(url: str, no_watermark: bool = True):
       if (lower.includes("instagram.com")) return "Instagram";
       if (lower.includes("youtube.com") || lower.includes("youtu.be")) return "YouTube";
       if (lower.includes("facebook.com") || lower.includes("fb.watch")) return "Facebook";
-      return "منصة ويب عامة";
+      return "منصة ويب";
     }
 
     function renderFormats(platform, cleanNoWm) {
@@ -759,7 +610,7 @@ def get_video_info(url: str, no_watermark: bool = True):
         row.innerHTML = `
           <div class="format-info">
             <strong>${item.quality} • ${item.ext}</strong>
-            <span>الحجم التقريبي: ${item.size} • ${item.tag}</span>
+            <span>${item.size} • ${item.tag}</span>
           </div>
           <button type="button" class="btn btn-primary">تحميل ${item.ext}</button>
         `;
@@ -784,10 +635,8 @@ def get_video_info(url: str, no_watermark: bool = True):
       const cleanNoWm = noWatermarkCheckbox.checked;
 
       platformLabel.textContent = platform;
-      videoTitle.textContent = `مقطع مختار من ${platform}`;
-      videoDuration.textContent = cleanNoWm
-        ? "المدة: 00:38 • وضع بدون علامة مائية مفعّل"
-        : "المدة: 00:38 • الوضع القياسي";
+      videoTitle.textContent = `مقطع من ${platform}`;
+      videoDuration.textContent = cleanNoWm ? "بدون علامة مائية" : "النسخة القياسية";
 
       wmBadge.textContent = cleanNoWm ? "بدون علامة مائية" : "علامة مائية قياسية";
       wmBadge.classList.toggle("off", !cleanNoWm);
@@ -795,14 +644,13 @@ def get_video_info(url: str, no_watermark: bool = True):
       renderFormats(platform, cleanNoWm);
       resultSection.classList.remove("hidden");
       resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      showToast("تم جلب الجودات المتاحة بنجاح");
     });
 
     function openInterstitial(payload) {
       pendingDownload = payload;
       let seconds = 3;
       countdownNum.textContent = seconds;
-      modalDetails.textContent = `الجودة المختارة: ${payload.quality} (${payload.ext}) ${payload.noWatermark ? "— بدون علامة مائية" : ""}`;
+      modalDetails.textContent = `${payload.quality} (${payload.ext})`;
       interstitialModal.classList.add("show");
 
       clearInterval(countdownTimer);
@@ -823,7 +671,7 @@ def get_video_info(url: str, no_watermark: bool = True):
       if (!pendingDownload) return;
       const info = pendingDownload;
       pendingDownload = null;
-      showToast(`بدأت عملية التحميل (${info.quality} - ${info.ext}) في Ahmed tikvideo`);
+      showToast(`جاري التحميل (${info.quality} - ${info.ext})`);
     }
 
     skipAdBtn.addEventListener("click", finishDownload);
@@ -831,16 +679,6 @@ def get_video_info(url: str, no_watermark: bool = True):
       clearInterval(countdownTimer);
       pendingDownload = null;
       interstitialModal.classList.remove("show");
-    });
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const targetId = btn.dataset.tab;
-        document.getElementById("guideTab").classList.toggle("hidden", targetId !== "guideTab");
-        document.getElementById("backendTab").classList.toggle("hidden", targetId !== "backendTab");
-      });
     });
   </script>
 </body>

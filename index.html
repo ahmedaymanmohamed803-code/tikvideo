@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed tikvideo — منزّل الفيديوهات الذكي بدون علامة مائية</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Ahmed tikvideo — موقع تنزيل الفيديوهات بدون علامة مائية واختيار الجودة بواجهة عصرية ودعم PWA والإعلانات." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-2: #818cf8;
+      --accent: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.13), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #04101f;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #06101d;
+      border: none;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04130d;
+      border: none;
+    }
+
+    .btn-outline-warn {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .ad-slot {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.32);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .ad-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.12);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .ad-demo-box {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-title {
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .url-input {
+      flex: 1 1 320px;
+      background: #070c17;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.96rem;
+      padding: 13px 16px;
+      border-radius: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .url-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .options-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .switch-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .thumb-box {
+      background: #070c17;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .thumb-visual {
+      height: 180px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.28));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .wm-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .wm-pill.off {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .thumb-meta {
+      padding: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .thumb-title {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .formats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .format-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .format-info strong {
+      font-size: 0.98rem;
+      display: block;
+    }
+
+    .format-info span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #06101d;
+      border: none;
+    }
+
+    pre {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .guide-list {
+      padding-right: 20px;
+      color: #cbd5e1;
+    }
+
+    .guide-list li {
+      margin-bottom: 8px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--surface-2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">AT</div>
+        <div>
+          <div class="brand-title">Ahmed tikvideo</div>
+          <div class="brand-sub">تنزيل الفيديوهات بدون علامة مائية • اختيار الجودة • PWA</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="installBtn" class="btn btn-success hidden" type="button">تثبيت التطبيق</button>
+        <button id="toggleAdsModeBtn" class="btn btn-outline-warn" type="button">وضع الإعلانات: تجريبي</button>
+      </div>
+    </header>
+
+    <div class="ad-slot" data-ad-slot="header">
+      <div class="ad-badge">مساحة إعلانية — أعلى الصفحة (Header)</div>
+      <div class="ad-demo-box" id="adHeaderContent">
+        إعلان تجريبي في <strong>Ahmed tikvideo</strong> — يمكنك تفعيل وضع الإعلانات الحقيقية ووضع كود AdSense من تبويب الإعدادات والدليل بالأسفل.
+      </div>
+    </div>
+
+    <section class="card">
+      <h1 class="hero-title">حمّل فيديوهاتك بدون علامة مائية وبالجودة التي تناسبك</h1>
+      <p class="hero-desc">
+        ألصق رابط الفيديو في <strong>Ahmed tikvideo</strong>، اختر تفعيل وضع «بدون علامة مائية»، وحدد الجودة المطلوبة (1080p، 720p، 480p، أو صوت MP3).
+      </p>
+
+      <form id="fetchForm" class="input-row">
+        <input
+          id="videoUrlInput"
+          class="url-input"
+          type="url"
+          placeholder="ألصق رابط الفيديو هنا (مثال: https://www.tiktok.com/@user/video/123456789)"
+          required
+        />
+        <button class="btn btn-primary" type="submit">جلب الجودات</button>
+      </form>
+
+      <div class="options-bar">
+        <label class="switch-label">
+          <input id="noWatermarkCheckbox" type="checkbox" checked />
+          <span>تنزيل بدون علامة مائية (No Watermark)</span>
+        </label>
+
+        <div class="samples">
+          <span>روابط تجريبية سريعة:</span>
+          <button type="button" class="chip" data-sample="https://www.tiktok.com/@ahmed_creator/video/7401122334455">TikTok</button>
+          <button type="button" class="chip" data-sample="https://www.instagram.com/reel/C9xExample123/">Instagram Reel</button>
+          <button type="button" class="chip" data-sample="https://youtu.be/dQw4w9WgXcQ">YouTube</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <div class="result-grid">
+        <div class="thumb-box">
+          <div class="thumb-visual">
+            <span id="wmBadge" class="wm-pill">بدون علامة مائية</span>
+            <div style="font-size: 2.2rem; margin-bottom: 6px;">🎬</div>
+            <div id="platformLabel" style="font-weight: 800; font-size: 1rem;">منصة الفيديو</div>
+          </div>
+          <div class="thumb-meta">
+            <div id="videoTitle" class="thumb-title">عنوان الفيديو التجريبي</div>
+            <div id="videoDuration">المدة: 00:42 • المصدر جاهز للمعاينة</div>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">اختر الجودة والصيغة للتحميل</h2>
+          <div id="formatsList" class="formats-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="middle">
+      <div class="ad-badge">مساحة إعلانية — منتصف الصفحة (Middle)</div>
+      <div class="ad-demo-box" id="adMiddleContent">
+        مساحة إعلانية مرنة في <strong>Ahmed tikvideo</strong> تدعم التبديل الفوري بين الوضع التجريبي والأكواد الإعلانية الحقيقية.
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="btn tab-btn active" data-tab="guideTab" type="button">دليل النشر والتثبيت والإعلانات</button>
+        <button class="btn tab-btn" data-tab="backendTab" type="button">كود الخادم (FastAPI + yt-dlp)</button>
+      </div>
+
+      <div id="guideTab">
+        <ol class="guide-list">
+          <li><strong>رفع الملف باسم <code>index.html</code>:</strong> ضع هذا الملف في الجذر الرئيسي للمستودع على GitHub ثم فعّل GitHub Pages من <strong>Settings &gt; Pages</strong> على فرع <code>main</code> ومجلد <code>/ (root)</code>.</li>
+          <li><strong>التثبيت كتطبيق PWA من Chrome:</strong> يظهر زر «تثبيت التطبيق» تلقائياً على متصفح Chrome عند فتح الموقع عبر HTTPS أو من قائمة Chrome &gt; <strong>تثبيت Ahmed tikvideo</strong>.</li>
+          <li><strong>تفعيل الإعلانات الحقيقية:</strong> اضغط على زر «وضع الإعلانات: تجريبي» في الأعلى للتبديل إلى «حقيقي»، ويتم حفظ الحالة تلقائياً في المتصفح.</li>
+          <li><strong>ربط التحميل الحقيقي من أي موقع:</strong> الواجهة الحالية تعرض تجربة كاملة للجودات؛ ولتحميل الفيديوهات فعلياً من المنصات المختلفة، اربط الواجهة بخادم خلفي يشغّل <code>yt-dlp</code> و<code>FFmpeg</code>.</li>
+        </ol>
+      </div>
+
+      <div id="backendTab" class="hidden">
+        <pre><code>from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+import yt_dlp
+
+app = FastAPI(title="Ahmed tikvideo API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/api/info")
+def get_video_info(url: str, no_watermark: bool = True):
+    ydl_opts = {
+        "quiet": True,
+        "no_warnings": True,
+    }
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(url, download=False)
+            formats = []
+            for f in info.get("formats", []):
+                if f.get("url"):
+                    formats.append({
+                        "format_id": f.get("format_id"),
+                        "ext": f.get("ext"),
+                        "resolution": f.get("resolution") or f.get("format_note"),
+                        "url": f.get("url"),
+                    })
+            return {
+                "title": info.get("title"),
+                "duration": info.get("duration"),
+                "no_watermark_requested": no_watermark,
+                "formats": formats[-6:],
+            }
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))</code></pre>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="footer">
+      <div class="ad-badge">مساحة إعلانية — أسفل الصفحة (Footer)</div>
+      <div class="ad-demo-box" id="adFooterContent">
+        © <span id="yearSpan">2026</span> <strong>Ahmed tikvideo</strong> — جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </div>
+
+  <div id="interstitialModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="ad-badge">إعلان بيني قبل التحميل (Interstitial)</div>
+      <h3 id="modalTitle" style="font-size: 1.2rem; font-weight: 800; margin: 8px 0;">جاري تجهيز ملف التحميل في Ahmed tikvideo</h3>
+      <p id="modalDetails" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 16px;">
+        يرجى الانتظار لحظات أو الضغط على تخطي للمتابعة.
+      </p>
+      <div class="ad-demo-box" style="margin-bottom: 18px;">
+        مساحة إعلان بيني (Interstitial Ad) — العد التنازلي: <strong id="countdownNum">3</strong> ثوانٍ
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button id="skipAdBtn" class="btn btn-primary" type="button">تخطي ومتابعة التحميل</button>
+        <button id="closeModalBtn" class="btn" type="button">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ADS_MODE_KEY = "ahmed_tikvideo_ads_mode";
+    let adsMode = localStorage.getItem(ADS_MODE_KEY) || "demo";
+    let deferredPrompt = null;
+    let pendingDownload = null;
+    let countdownTimer = null;
+
+    const installBtn = document.getElementById("installBtn");
+    const toggleAdsModeBtn = document.getElementById("toggleAdsModeBtn");
+    const fetchForm = document.getElementById("fetchForm");
+    const videoUrlInput = document.getElementById("videoUrlInput");
+    const noWatermarkCheckbox = document.getElementById("noWatermarkCheckbox");
+    const resultSection = document.getElementById("resultSection");
+    const formatsList = document.getElementById("formatsList");
+    const wmBadge = document.getElementById("wmBadge");
+    const platformLabel = document.getElementById("platformLabel");
+    const videoTitle = document.getElementById("videoTitle");
+    const videoDuration = document.getElementById("videoDuration");
+    const interstitialModal = document.getElementById("interstitialModal");
+    const modalDetails = document.getElementById("modalDetails");
+    const countdownNum = document.getElementById("countdownNum");
+    const skipAdBtn = document.getElementById("skipAdBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const toastEl = document.getElementById("toast");
+
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
+    }
+
+    function updateAdsUI() {
+      const isLive = adsMode === "live";
+      toggleAdsModeBtn.textContent = isLive ? "وضع الإعلانات: حقيقي" : "وضع الإعلانات: تجريبي";
+      document.getElementById("adHeaderContent").innerHTML = isLive
+        ? "تم تفعيل <strong>الوضع الحقيقي للإعلانات</strong> في Ahmed tikvideo — ضع كود شبكة الإعلانات (مثل Google AdSense) هنا."
+        : 'إعلان تجريبي في <strong>Ahmed tikvideo</strong> — يمكنك تفعيل وضع الإعلانات الحقيقية من الزر بالأعلى.';
+      document.getElementById("adMiddleContent").innerHTML = isLive
+        ? "مساحة إعلانية حقيقية مفعّلة في منتصف الصفحة داخل <strong>Ahmed tikvideo</strong>."
+        : "مساحة إعلانية مرنة في <strong>Ahmed tikvideo</strong> تدعم التبديل الفوري بين الوضع التجريبي والأكواد الإعلانية الحقيقية.";
+    }
+
+    updateAdsUI();
+
+    toggleAdsModeBtn.addEventListener("click", () => {
+      adsMode = adsMode === "demo" ? "live" : "demo";
+      localStorage.setItem(ADS_MODE_KEY, adsMode);
+      updateAdsUI();
+      showToast(adsMode === "live" ? "تم التبديل إلى وضع الإعلانات الحقيقي" : "تم التبديل إلى وضع الإعلانات التجريبي");
+    });
+
+    // PWA Manifest & Service Worker setup dynamically
+    const manifestData = {
+      name: "Ahmed tikvideo",
+      short_name: "Ahmed tikvideo",
+      start_url: "./",
+      display: "standalone",
+      background_color: "#070b14",
+      theme_color: "#0f172a",
+      icons: [
+        {
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2338bdf8'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='54' font-weight='bold' fill='%2304101f'%3EAT%3C/text%3E%3C/svg%3E",
+          sizes: "128x128",
+          type: "image/svg+xml"
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+    const manifestUrl = URL.createObjectURL(manifestBlob);
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = manifestUrl;
+    document.head.appendChild(manifestLink);
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      const swCode = `
+        self.addEventListener("install", (e) => self.skipWaiting());
+        self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+        self.addEventListener("fetch", (e) => {
+          if (e.request.method !== "GET") return;
+          e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.remove("hidden");
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice.outcome === "accepted") {
+        showToast("تم تثبيت تطبيق Ahmed tikvideo بنجاح");
+      }
+      deferredPrompt = null;
+      installBtn.classList.add("hidden");
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        videoUrlInput.value = chip.dataset.sample || "";
+        fetchForm.requestSubmit();
+      });
+    });
+
+    function detectPlatform(url) {
+      const lower = url.toLowerCase();
+      if (lower.includes("tiktok.com")) return "TikTok";
+      if (lower.includes("instagram.com")) return "Instagram";
+      if (lower.includes("youtube.com") || lower.includes("youtu.be")) return "YouTube";
+      if (lower.includes("facebook.com") || lower.includes("fb.watch")) return "Facebook";
+      return "منصة ويب عامة";
+    }
+
+    function renderFormats(platform, cleanNoWm) {
+      const wmText = cleanNoWm ? "بدون علامة مائية" : "النسخة القياسية";
+      const items = [
+        { quality: "1080p Full HD", ext: "MP4", size: "24.6 MB", tag: wmText },
+        { quality: "720p HD", ext: "MP4", size: "13.2 MB", tag: wmText },
+        { quality: "480p SD", ext: "MP4", size: "6.8 MB", tag: wmText },
+        { quality: "صوت فقط (Audio)", ext: "MP3", size: "3.4 MB", tag: "192kbps" }
+      ];
+
+      formatsList.innerHTML = "";
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "format-item";
+        row.innerHTML = `
+          <div class="format-info">
+            <strong>${item.quality} • ${item.ext}</strong>
+            <span>الحجم التقريبي: ${item.size} • ${item.tag}</span>
+          </div>
+          <button type="button" class="btn btn-primary">تحميل ${item.ext}</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          openInterstitial({
+            platform,
+            quality: item.quality,
+            ext: item.ext,
+            noWatermark: cleanNoWm
+          });
+        });
+        formatsList.appendChild(row);
+      });
+    }
+
+    fetchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rawUrl = videoUrlInput.value.trim();
+      if (!rawUrl) return;
+
+      const platform = detectPlatform(rawUrl);
+      const cleanNoWm = noWatermarkCheckbox.checked;
+
+      platformLabel.textContent = platform;
+      videoTitle.textContent = `مقطع مختار من ${platform}`;
+      videoDuration.textContent = cleanNoWm
+        ? "المدة: 00:38 • وضع بدون علامة مائية مفعّل"
+        : "المدة: 00:38 • الوضع القياسي";
+
+      wmBadge.textContent = cleanNoWm ? "بدون علامة مائية" : "علامة مائية قياسية";
+      wmBadge.classList.toggle("off", !cleanNoWm);
+
+      renderFormats(platform, cleanNoWm);
+      resultSection.classList.remove("hidden");
+      resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast("تم جلب الجودات المتاحة بنجاح");
+    });
+
+    function openInterstitial(payload) {
+      pendingDownload = payload;
+      let seconds = 3;
+      countdownNum.textContent = seconds;
+      modalDetails.textContent = `الجودة المختارة: ${payload.quality} (${payload.ext}) ${payload.noWatermark ? "— بدون علامة مائية" : ""}`;
+      interstitialModal.classList.add("show");
+
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        seconds -= 1;
+        if (seconds <= 0) {
+          clearInterval(countdownTimer);
+          countdownNum.textContent = "0";
+        } else {
+          countdownNum.textContent = seconds;
+        }
+      }, 1000);
+    }
+
+    function finishDownload() {
+      clearInterval(countdownTimer);
+      interstitialModal.classList.remove("show");
+      if (!pendingDownload) return;
+      const info = pendingDownload;
+      pendingDownload = null;
+      showToast(`بدأت عملية التحميل (${info.quality} - ${info.ext}) في Ahmed tikvideo`);
+    }
+
+    skipAdBtn.addEventListener("click", finishDownload);
+    closeModalBtn.addEventListener("click", () => {
+      clearInterval(countdownTimer);
+      pendingDownload = null;
+      interstitialModal.classList.remove("show");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const targetId = btn.dataset.tab;
+        document.getElementById("guideTab").classList.toggle("hidden", targetId !== "guideTab");
+        document.getElementById("backendTab").classList.toggle("hidden", targetId !== "backendTab");
+      });
+    });
+  </script>
+</body>
+</html>
